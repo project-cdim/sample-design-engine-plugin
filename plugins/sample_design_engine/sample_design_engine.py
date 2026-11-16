@@ -25,6 +25,7 @@ from common.exceptions import PluginProcessException
 from plugins.sample_design_engine.layout_apply_consumer import RequestLayoutApply
 
 logger = logging.getLogger("plugin_sample_engine")
+logger_body = logging.getLogger("plugin_sample_engine_body")
 
 
 class SampleDesignEngine:
@@ -70,12 +71,13 @@ class SampleDesignEngine:
             args (dict): Input information used for design processing
 
         """
-        logger.info(f"create_layout_design is called. args: {args}")
+        logger.info(f"create_layout_design is called. requestID: {args.get('requestID', '')}")
+        logger_body.info(f"create_layout_design is called. args: {args}")
 
         try:
             self._key_check(args)
             design = self._create_design(args.get("serviceSetRequestResources"), args.get("resources"))
-            layout_apply = RequestLayoutApply(logger, self.layout_apply_uri, self.layout_apply_timeout)
+            layout_apply = RequestLayoutApply(logger, logger_body, self.layout_apply_uri, self.layout_apply_timeout)
             request_data = self._create_request_data(args.get("partialDesign"), args.get("targetNodeIDs"), design)
             resp_apply = layout_apply.request_migration_procedures(request_data)
             if resp_apply.status_code == HTTPStatus.OK.value:
@@ -230,7 +232,8 @@ class SampleDesignEngine:
             self.conditions = {}
             self.procedures = []
 
-        logger.debug(
+        logger.debug(f"Design Started. designID: {self.designID}")
+        logger_body.debug(
             f"Design Started. status: {self.status}, requestID: {self.requestID}, "
             f"startedAt: {self.startedAt}, endedAt: {self.endedAt}, "
             f"cause: {self.cause}, design: {self.design}, "
@@ -250,8 +253,9 @@ class SampleDesignEngine:
             self.cause = cause
             self.endedAt = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
-        logger.debug(
-            f"Design Completed. status: {self.status}, requestID: {self.requestID}, "
+        logger.debug(f"Design Failed. designID: {self.designID}")
+        logger_body.debug(
+            f"Design Failed. status: {self.status}, requestID: {self.requestID}, "
             f"startedAt: {self.startedAt}, endedAt: {self.endedAt}, "
             f"cause: {self.cause}, design: {self.design}, "
             f"conditions: {self.conditions}, procedures: {self.procedures}, designID: {self.designID}"
@@ -272,7 +276,8 @@ class SampleDesignEngine:
             self.status = "COMPLETED"
             self.endedAt = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
-        logger.debug(
+        logger.debug(f"Design Completed. designID: {self.designID}")
+        logger_body.debug(
             f"Design Completed. status: {self.status}, requestID: {self.requestID}, "
             f"startedAt: {self.startedAt}, endedAt: {self.endedAt}, "
             f"design: {self.design}, conditions: {self.conditions}, "

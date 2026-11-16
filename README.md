@@ -45,7 +45,9 @@ The sample plugin / sample design engine is included in the layout design servic
 The sample plugin / sample design engine generates a layout plan that connects only the device types required by the service.
 
 The generated layout plan focuses on structural connectivity and does not perform resource sizing based on device performance requirements (for example, CPU core count or memory capacity).
-Additionally, any constraints provided as input regarding the number of device connections or device utilization are also ignored.
+Also, any constraints provided as input regarding the number of device connections or device utilization are ignored.
+
+Additionally, any constraints regarding service deployment on nodes are also ignored. The sample plugin / sample design engine generates a layout plan in which only one service is deployed on each node.
 
 ### Input handling behavior
 
@@ -94,6 +96,7 @@ The contents of the sample plugin / sample design engine configuration file are 
   - logging_level: Log level for output (default: `INFO`)
   - log_dir: Directory for log file output (default: `/var/log/cdim`)
   - file: Log file name (default: `sample_design_engine.log`)
+  - file_body: Log file name for request/response payloads (default: `sample_design_engine_body.log`)
   - max_bytes: File size that triggers log file rotation (default: `300000000`)
   - backup_files: Maximum number of log files retained after rotation (default: `12`)
 - layout_apply: Section related to the Layout Apply API

@@ -24,6 +24,7 @@ from plugins.sample_design_engine.config_schema import config as config_schema
 LOG_DEFAULT = "INFO"
 LOG_DIR_DEFAULT = "/var/log/cdim"
 LOG_FILE_DEFAULT = "sample_design_engine.log"
+LOG_FILE_BODY_DEFAULT = "sample_design_engine_body.log"
 LOG_BYTES_DEFAULT = 300000000
 LOG_BACKUP_DEFAULT = 12
 API_TIMEOUT_DEFAULT = 60
@@ -49,6 +50,7 @@ class ConfigLoader(config.BaseConfig):
         log_configs["logging_level"] = log_configs.get("logging_level", LOG_DEFAULT)
         log_configs["log_dir"] = log_configs.get("log_dir", LOG_DIR_DEFAULT)
         log_configs["file"] = log_configs.get("file", LOG_FILE_DEFAULT)
+        log_configs["file_body"] = log_configs.get("file_body", LOG_FILE_BODY_DEFAULT)
         log_configs["max_bytes"] = log_configs.get("max_bytes", LOG_BYTES_DEFAULT)
         log_configs["backup_files"] = log_configs.get("backup_files", LOG_BACKUP_DEFAULT)
         self.log_configs = log_configs

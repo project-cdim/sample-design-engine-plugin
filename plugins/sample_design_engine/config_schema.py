@@ -30,6 +30,9 @@ config = {
                 "file": {
                     "type": "string",
                 },
+                "file_body": {
+                    "type": "string",
+                },
                 "max_bytes": {
                     "type": "integer",
                     "minimum": 0,

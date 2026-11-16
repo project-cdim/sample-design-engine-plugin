@@ -28,12 +28,15 @@ from plugins.sample_design_engine.sample_design_engine import SampleDesignEngine
 
 logger = logging.getLogger("plugin_sample_engine")
 logger.setLevel(logging.DEBUG)
+logger_body = logging.getLogger("plugin_sample_engine_body")
+logger_body.setLevel(logging.DEBUG)
 
 
 class SampleDesignEnginePlugin(BaseDesignEnginePlugin):
     """Sample Design Engine plugin"""
 
     design_engine = "sample_design_engine"
+    description = "Sample design engine."
     request_params = [
         RequestParams.TARGET_NODE_IDS,
         RequestParams.NODES,
@@ -54,16 +57,29 @@ class SampleDesignEnginePlugin(BaseDesignEnginePlugin):
             )
         except Exception as e:
             raise PluginProcessException(f"Failed to load the config file. Error: {e}")
+
         # Logger setup
-        rfh = logging.handlers.RotatingFileHandler(
-            filename=self.configs.log_configs["log_dir"] + "/" + self.configs.log_configs["file"],
-            maxBytes=self.configs.log_configs["max_bytes"],
-            backupCount=self.configs.log_configs["backup_files"],
-        )
-        rfh.setLevel(self.configs.log_configs["logging_level"])
-        formatter = logging.Formatter("%(asctime)s [%(levelname)s] %(filename)s: %(message)s")
-        rfh.setFormatter(formatter)
-        logger.addHandler(rfh)
+        def _setup_handler(file_name: str):
+            """Create a rotating file handler for plugin logging.
+
+            Args:
+                file_name (str): Log file name defined in the plugin configuration.
+
+            Returns:
+                logging.handlers.RotatingFileHandler: Configured rotating file handler.
+            """
+            rfh = logging.handlers.RotatingFileHandler(
+                filename=self.configs.log_configs["log_dir"] + "/" + file_name,
+                maxBytes=self.configs.log_configs["max_bytes"],
+                backupCount=self.configs.log_configs["backup_files"],
+            )
+            rfh.setLevel(self.configs.log_configs["logging_level"])
+            formatter = logging.Formatter("%(asctime)s [%(levelname)s] %(filename)s: %(message)s")
+            rfh.setFormatter(formatter)
+            return rfh
+
+        logger.addHandler(_setup_handler(self.configs.log_configs["file"]))
+        logger_body.addHandler(_setup_handler(self.configs.log_configs["file_body"]))
 
         self.request_engine = SampleDesignEngine(self.configs.layout_apply_configs)
 
@@ -81,7 +97,8 @@ class SampleDesignEnginePlugin(BaseDesignEnginePlugin):
         Returns:
             str: Design ID returned by sample design engine
         """
-        logger.info(f"post_design() is called. requestdata: {args}")
+        logger.info(f"post_design() is called. requestID: {args.get('requestID', '')}")
+        logger_body.info(f"post_design() is called. requestdata: {args}")
 
         design_id = str(uuid.uuid4())
 

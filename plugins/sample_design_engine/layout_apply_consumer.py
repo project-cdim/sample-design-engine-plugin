@@ -26,6 +26,7 @@ class RequestLayoutApply(BaseApiClient):
     def __init__(
         self,
         logger: object,
+        logger_body: object,
         layout_apply_uri: str,
         timeout_sec: int,
     ) -> None:
@@ -33,12 +34,14 @@ class RequestLayoutApply(BaseApiClient):
 
         Args:
             logger (object): Logger object
+            logger_body (object): Logger object for body
             layout_apply_uri (str): Layout apply URI
             timeout_sec (int): Timeout in seconds
         """
         super().__init__(logger, conn_retry_interval=0, conn_retry_max_count=0)
         self.uri = layout_apply_uri + "/migration-procedures"
         self.timeout_sec = timeout_sec
+        self.logger_body = logger_body
 
     def request_migration_procedures(self, data: dict):
         """Method to retrieve migration procedures
@@ -46,5 +49,6 @@ class RequestLayoutApply(BaseApiClient):
         Returns:
             dict: Migration procedures obtained from the layout apply
         """
-        self.logger.info(f"Start request. uri:[{self.uri}], method:[POST], payload:[{data}]")
+        self.logger.info(f"Start request. uri:[{self.uri}], method:[POST]")
+        self.logger_body.info(f"Start request. uri:[{self.uri}], method:[POST], payload:[{data}]")
         return super()._post(uri=self.uri, params=None, data=data, timeout_sec=self.timeout_sec)

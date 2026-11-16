@@ -253,3 +253,16 @@ def test__init__error_case_failed_load_config(mocker, config_file_backup):
     except PluginProcessException as err:
         assert str(err) == "Failed to load the config file. Error: config load error."
         assert err.status_code == 500
+
+
+def test_description_property_exists():
+    assert hasattr(SampleDesignEnginePlugin, "description")
+
+
+def test_description_property_matches_specification():
+    assert SampleDesignEnginePlugin.description == "Sample design engine."
+
+
+def test_description_property_is_non_empty_string():
+    assert isinstance(SampleDesignEnginePlugin.description, str)
+    assert SampleDesignEnginePlugin.description

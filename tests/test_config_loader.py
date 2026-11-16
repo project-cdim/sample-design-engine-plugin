@@ -46,6 +46,7 @@ class TestConfigLoader:
         assert configs.log_configs["logging_level"] == "INFO"
         assert configs.log_configs["log_dir"] == "."
         assert configs.log_configs["file"] == "sample_design_engine.log"
+        assert configs.log_configs["file_body"] == "sample_design_engine_body.log"
         assert configs.log_configs["max_bytes"] == 300000000
         assert configs.log_configs["backup_files"] == 12
         assert configs.layout_apply_configs["uri"] == "http://localhost:8013/cdim/api/v1"
@@ -65,6 +66,7 @@ class TestConfigLoader:
         assert configs.log_configs["logging_level"] == "DEBUG"
         assert configs.log_configs["log_dir"] == "/var"
         assert configs.log_configs["file"] == "sample_design_engine_1.log"
+        assert configs.log_configs["file_body"] == "sample_design_engine_body_1.log"
         assert configs.log_configs["max_bytes"] == 300000001
         assert configs.log_configs["backup_files"] == 15
         assert configs.layout_apply_configs["uri"] == "http://localhost:8005/cdim/api/v1"
@@ -85,6 +87,7 @@ class TestConfigLoader:
         assert configs.log_configs["logging_level"] == "INFO"
         assert configs.log_configs["log_dir"] == "/var/log/cdim"
         assert configs.log_configs["file"] == "sample_design_engine.log"
+        assert configs.log_configs["file_body"] == "sample_design_engine_body.log"
         assert configs.log_configs["max_bytes"] == 300000000
         assert configs.log_configs["backup_files"] == 12
         assert configs.layout_apply_configs["uri"] == "http://localhost:8013/cdim/api/v1"
@@ -106,6 +109,7 @@ class TestConfigLoader:
         assert configs.log_configs["logging_level"] == "INFO"
         assert configs.log_configs["log_dir"] == "/var/log/cdim"
         assert configs.log_configs["file"] == "sample_design_engine.log"
+        assert configs.log_configs["file_body"] == "sample_design_engine_body.log"
         assert configs.log_configs["max_bytes"] == 300000000
         assert configs.log_configs["backup_files"] == 12
         assert configs.layout_apply_configs["uri"] == "http://localhost:8013/cdim/api/v1"
@@ -121,6 +125,8 @@ class TestConfigLoader:
             ("log", "log_dir", None),  # Case: log.log_dir is None
             ("log", "file", 1),  # Case: log.file is not string
             ("log", "file", None),  # Case: log.file is None
+            ("log", "file_body", 1),  # Case: log.file_body is not string
+            ("log", "file_body", None),  # Case: log.file_body is None
             ("log", "max_bytes", "string"),  # Case: log.max_bytes is not integer
             ("log", "max_bytes", -1),  # Case: log.max_bytes is negative
             ("log", "max_bytes", None),  # Case: log.max_bytes is None

@@ -3,7 +3,7 @@ distribution = true
 
 [project]
 name = "sample-design-engine-plugin"
-version = "0.2.0"
+version = "0.2.1"
 description = ""
 authors = [
     {name = "NEC corporation."},
@@ -11,7 +11,7 @@ authors = [
 dependencies = [
     "layoutdesign @ git+https://github.com/project-cdim/layout-design.git@main#egg=layoutdesign",
 ]
-requires-python = "<4.0,>=3.14"
+requires-python = "<4.0,>=3.14.6"
 readme = "README.md"
 license = {text = "LICENSE"}
 
