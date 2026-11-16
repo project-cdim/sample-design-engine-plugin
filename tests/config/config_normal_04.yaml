@@ -1,0 +1,5 @@
+---
+log:
+layout_apply:
+  uri: http://localhost:8013/cdim/api/v1
+  timeout: 60

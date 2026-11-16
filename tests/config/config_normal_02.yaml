@@ -1,0 +1,10 @@
+---
+log:
+  logging_level: DEBUG
+  log_dir: /var
+  file: sample_design_engine_1.log
+  max_bytes: 300000001
+  backup_files: 15
+layout_apply:
+  uri: http://localhost:8005/cdim/api/v1
+  timeout: 30
